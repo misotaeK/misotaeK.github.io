@@ -28,24 +28,50 @@
     window.__lenis = lenis;
     const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
-    // menü ve klasör bağlantıları da yumuşak kayar
-    document.addEventListener("click", e => {
-      const a = e.target.closest('a[href^="#"]');
-      const target = a && $(a.getAttribute("href"));
-      if (!target) return;
-      e.preventDefault();
-      lenis.scrollTo(target, { offset: -80, duration: 1.5 });
-    });
   }
+
+  /* ---------- sayfa geçişi: damalı dalga (spe.gg esinli) ---------- */
+  const wave = document.createElement("div");
+  wave.id = "wave"; wave.setAttribute("aria-hidden", "true"); document.body.append(wave);
+  let waving = false;
+  const jumpTo = t => {
+    const y = Math.max(0, t.getBoundingClientRect().top + scrollY - (t.matches(".proj") ? 70 : 0));
+    lenis ? lenis.scrollTo(y, { immediate: true, force: true }) : scrollTo(0, y);
+  };
+  function goTo(t, x, y) {
+    if (waving) return;
+    if (reduce) { jumpTo(t); return; }
+    waving = true;
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 60, circ = r => `circle(${r}px at ${x}px ${y}px)`;
+    wave.style.display = "block";
+    const open = wave.animate([{ clipPath: circ(0) }, { clipPath: circ(R) }], { duration: 480, easing: "cubic-bezier(.6,.05,.3,1)", fill: "forwards" });
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true; jumpTo(t);
+      const close = wave.animate([{ clipPath: circ(R) }, { clipPath: circ(0) }], { duration: 640, delay: 80, easing: "cubic-bezier(.3,.05,.25,1)", fill: "forwards" });
+      const end = () => { wave.style.display = "none"; open.cancel(); close.cancel(); waving = false; };
+      close.onfinish = end; setTimeout(end, 1300);
+    };
+    open.onfinish = finish; setTimeout(finish, 750);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href^="#"]'), id = a && a.getAttribute("href");
+    if (!a || !id || id.length < 2) return;
+    const t = $(id); if (!t) return;
+    e.preventDefault();
+    const r = a.getBoundingClientRect();
+    goTo(t, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+  });
 
   /* ---------- yükleme ekranı ---------- */
   const loader = $("#loader");
   if (loader) {
     const t0 = performance.now(), num = $("#ldn"), MIN = 1500;
-    let loaded = document.readyState === "complete", shown = 0;
+    let loaded = document.readyState === "complete", shown = 0, skip = false;
+    const sk = $(".ld-skip"); if (sk) sk.addEventListener("click", () => { skip = true; });
     addEventListener("load", () => { loaded = true; }, { once: true });
     (function tick() {
-      const goal = loaded ? 100 : 90, byTime = Math.min(100, (performance.now() - t0) / MIN * 100);
+      const goal = loaded || skip ? 100 : 90, byTime = skip ? 100 : Math.min(100, (performance.now() - t0) / MIN * 100);
       shown = Math.min(goal, Math.max(shown, byTime));
       if (num) num.textContent = Math.round(shown);
       loader.style.setProperty("--ld", (shown / 100).toFixed(3));
@@ -109,6 +135,24 @@
   }
   buildLetters(false);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLetters);
+
+  // imleç yaklaşınca harfler dalga gibi büyür (spe.gg'deki dalgalı yazı gibi)
+  if (lines && matchMedia("(hover:hover)").matches && !reduce) {
+    let raf = 0, px = 0, py = 0;
+    lines.addEventListener("pointermove", e => {
+      px = e.clientX; py = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        $$(".lt", lines).forEach(l => {
+          if (l.classList.contains("grab")) return;
+          const r = l.getBoundingClientRect(), d = Math.hypot(px - (r.left + r.width / 2), py - (r.top + r.height / 2));
+          l.style.scale = (1 + .45 * Math.exp(-(d * d) / (2 * 70 * 70))).toFixed(3);
+        });
+      });
+    }, { passive: true });
+    lines.addEventListener("pointerleave", () => $$(".lt", lines).forEach(l => { l.style.scale = ""; }));
+  }
 
   // beceriler (illüstrasyon araçları başta)
   const pills = $("#pills");
@@ -329,13 +373,29 @@
     document.documentElement.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
     if (!reduce) document.body.style.setProperty("--par", `${-(y * .1 % 72).toFixed(1)}px`);
     if (up) up.classList.toggle("show", y > 700);
+    // dock: bulunduğun bölümü vurgular
+    let cur = null;
+    ["projeler", "cizim", "deneyim", "yetenekler", "rozetler", "iletisim"].forEach(id => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .45) cur = id; });
+    if (cur === "yetenekler") cur = "deneyim";
+    $$(".dock [data-nav]").forEach(a => { const on = a.dataset.nav === cur; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   };
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
   if (up) up.addEventListener("click", () => lenis ? lenis.scrollTo(0, { duration: 1.5 }) : scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }));
 
+  /* ---------- dock: imleç yaklaşınca simgeler büyür ---------- */
+  const dockEl = $(".dock");
+  if (dockEl && matchMedia("(hover:hover)").matches && !reduce) {
+    const its = $$("a,button", dockEl);
+    dockEl.addEventListener("pointermove", e => its.forEach(it => {
+      const r = it.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2));
+      it.style.setProperty("--m", (1 + .5 * Math.pow(Math.max(0, 1 - d / 80), 1.5)).toFixed(3));
+    }), { passive: true });
+    dockEl.addEventListener("pointerleave", () => its.forEach(it => it.style.removeProperty("--m")));
+  }
+
   /* ---------- menü: landing'de gizli, aşağı inince kayarak gelir ---------- */
-  const nav = $("nav"), desk = $(".desk");
+  const nav = $(".dock"), desk = $(".desk");
   if (nav && desk) {
     new IntersectionObserver(([e]) => nav.classList.toggle("show", !e.isIntersecting),
       { threshold: 0, rootMargin: "-64px 0px 0px 0px" }).observe(desk);
