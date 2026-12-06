@@ -67,16 +67,4 @@
     addEventListener("resize", upd);
     upd();
   }
-
-  // yumuşak kaydırma (Lenis), kısa ve sakin
-  if (window.Lenis && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
-    const lenis = new Lenis({ duration: .9, wheelMultiplier: 1, easing: t => 1 - Math.pow(1 - t, 3) });
-    document.documentElement.classList.add("lenis");
-    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
-    requestAnimationFrame(raf);
-    $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
-      const t = document.querySelector(a.getAttribute("href"));
-      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -72, duration: 1.1 }); }
-    }));
-  }
 })();
