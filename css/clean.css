@@ -289,3 +289,4 @@ html{scrollbar-width:none;-ms-overflow-style:none}
 ::-webkit-scrollbar{display:none;width:0;height:0}
 
 html{scroll-behavior:smooth}
+.tabs li{padding:0}.tabs a{display:flex;align-items:center;justify-content:center;width:100%;height:100%;cursor:pointer}
