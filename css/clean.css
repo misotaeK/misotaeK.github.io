@@ -298,10 +298,10 @@ html{scroll-behavior:smooth}
 .me-star{display:block;width:76px;margin:18px 0 12px}
 .me-links{font-size:12px}
 .me-links a{color:#c9709a;margin-right:8px}
-@media(min-width:1100px){
-body{padding-left:240px}
-.me{position:fixed;left:0;top:0;bottom:0;width:240px;margin:0;overflow-y:auto;z-index:31}
-}
+/* sol sütun her genişlikte solda sabit */
+:root{--side:clamp(130px,22vw,240px)}
+body{padding-left:var(--side)}
+.me{position:fixed;left:0;top:0;bottom:0;width:var(--side);max-width:none;margin:0;overflow-y:auto;z-index:31}
 
 .me-photo{margin:0 0 16px;max-width:190px;background:#fff;padding:7px 7px 6px;transform:rotate(-2deg);box-shadow:0 8px 18px rgba(0,0,0,.16)}
 .me-photo img{display:block;width:100%;height:auto}
@@ -311,7 +311,6 @@ body{padding-left:240px}
 .me-links li{border-bottom:1.5px dashed #e8ccd7}
 .me-links a{display:flex;justify-content:space-between;gap:6px;margin:0;padding:8px 4px;color:#b85a86;font-weight:600;text-decoration:underline;text-underline-offset:3px;transition:background .2s}
 .me-links a:hover,.me-links a:focus-visible{background:#f6e3ec}
-@media(max-width:1099px){.me-links{max-width:220px}}
 
 /* vaka çalışmaları */
 .cs{margin-top:8px;font-size:12px;line-height:1.4}
@@ -320,3 +319,10 @@ body{padding-left:240px}
 .cs dt{font-weight:800;color:#4d4d4b;margin-top:6px}
 .cs dd{margin:0}
 .me .me-pos{font-weight:700;font-size:14px;line-height:1.4}
+@media(max-width:1099px){
+.me{padding:16px 11px;font-size:11px;line-height:1.45}
+.me .me-name{font-size:24px}
+.me .me-pos{font-size:12px}
+.me-links,.me .me-links a{font-size:10.5px}
+.me-links a{overflow-wrap:anywhere}
+}
