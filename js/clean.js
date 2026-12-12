@@ -68,3 +68,13 @@
     upd();
   }
 })();
+
+/* kart içi görsel okları + 5 sn otomatik geçiş */
+document.querySelectorAll('[data-car]').forEach(function(t){var im=t.querySelectorAll('img'),n=im.length,k=0,c=t.querySelector('.cn'),T,hov=0,vis=0,
+rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(d){im[k].hidden=true;k=(k+d+n)%n;im[k].hidden=false;c.textContent=(k+1)+'/'+n}
+function play(){clearInterval(T);if(!rm&&vis&&!hov)T=setInterval(function(){go(1)},5000)}
+function btn(s,d){t.querySelector(s).onclick=function(e){e.preventDefault();e.stopPropagation();go(d);play()}}
+btn('.cl',-1);btn('.cr',1);c.textContent='1/'+n;
+t.onmouseenter=function(){hov=1;play()};t.onmouseleave=function(){hov=0;play()};
+new IntersectionObserver(function(e){vis=e[0].isIntersecting;play()}).observe(t)});

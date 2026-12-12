@@ -335,3 +335,12 @@ body{padding-left:var(--side)}
 .cs .gal img:nth-child(2){height:54px}.cs .gal img:nth-child(3){height:72px}
 .cs .sw{margin:8px 0 0;display:flex;align-items:center;gap:5px;font-size:11px}
 .cs .sw i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+
+/* kart içi kaydırma okları */
+.ca{display:block;font-size:12px;line-height:1.35}
+.th[data-car]{position:relative}
+.th img.ct{object-fit:contain;object-position:center;background:var(--floral)}
+.car{position:absolute;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:1.5px solid #6c6c6a;background:rgba(255,251,240,.92);color:#4d4d4b;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 2px;z-index:2}
+.car:hover{background:#f6e3ec}
+.cl{left:6px}.cr{right:6px}
+.cn{position:absolute;right:6px;bottom:6px;font-size:10px;font-weight:700;background:rgba(255,251,240,.92);padding:1px 6px;border-radius:9px;color:#4d4d4b}
