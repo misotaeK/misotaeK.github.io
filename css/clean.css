@@ -344,3 +344,5 @@ body{padding-left:var(--side)}
 .car:hover{background:#f6e3ec}
 .cl{left:6px}.cr{right:6px}
 .cn{position:absolute;right:6px;bottom:6px;font-size:10px;font-weight:700;background:rgba(255,251,240,.92);padding:1px 6px;border-radius:9px;color:#4d4d4b}
+
+.th img[hidden]{display:none!important}
