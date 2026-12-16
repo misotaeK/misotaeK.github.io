@@ -77,3 +77,23 @@ function btn(s,d){t.querySelector(s).onclick=function(e){e.preventDefault();e.st
 btn('.cl',-1);btn('.cr',1);c.textContent='1/'+n;
 t.onmouseenter=function(){hov=1;play()};t.onmouseleave=function(){hov=0;play()};
 new IntersectionObserver(function(e){vis=e[0].isIntersecting;play()}).observe(t)});
+
+/* görsele basınca büyüt (filigranlı) */
+(function(){var d=document.createElement('dialog');d.className='lb';
+d.innerHTML='<figure><img alt=""><span class="wm" aria-hidden="true">misotaeK</span></figure><button type="button" class="car cl">‹</button><button type="button" class="car cr">›</button><button type="button" class="lx">×</button>';
+document.body.appendChild(d);
+var big=d.querySelector('img'),list=[],k=0;
+function show(i){k=(i+list.length)%list.length;big.src=list[k].getAttribute('src');big.alt=list[k].alt}
+function open(t){list=[].slice.call(t.querySelectorAll('img'));var en=document.documentElement.lang==='en';
+d.querySelector('.cl').setAttribute('aria-label',en?'Previous':'Önceki');d.querySelector('.cr').setAttribute('aria-label',en?'Next':'Sonraki');d.querySelector('.lx').setAttribute('aria-label',en?'Close':'Kapat');
+d.querySelector('.cl').hidden=d.querySelector('.cr').hidden=list.length<2;
+show(Math.max(0,list.findIndex(function(i){return !i.hidden})));d.showModal()}
+document.querySelectorAll('.card .th').forEach(function(t){t.tabIndex=0;t.setAttribute('role','button');
+t.addEventListener('click',function(e){e.preventDefault();open(t)});
+t.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===t){e.preventDefault();open(t)}})});
+d.querySelector('.cl').onclick=function(){show(k-1)};d.querySelector('.cr').onclick=function(){show(k+1)};
+d.querySelector('.lx').onclick=function(){d.close()};
+d.addEventListener('click',function(e){if(e.target===d)d.close()});
+d.addEventListener('keydown',function(e){if(list.length>1&&e.key==='ArrowLeft')show(k-1);if(list.length>1&&e.key==='ArrowRight')show(k+1)});
+d.addEventListener('contextmenu',function(e){e.preventDefault()});
+})();

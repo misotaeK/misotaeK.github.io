@@ -348,3 +348,16 @@ body{padding-left:var(--side)}
 .th img[hidden]{display:none!important}
 
 .disc{position:relative;z-index:1;max-width:560px;margin:14px auto 0;padding:0 16px;text-align:center;font-size:11px;line-height:1.5;opacity:.7}
+
+/* büyütme penceresi */
+.card .th{cursor:zoom-in}
+.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;overflow:hidden}
+.lb[open]{display:grid;place-items:center}
+.lb::backdrop{background:rgba(20,18,18,.86)}
+.lb figure{position:relative;margin:0;pointer-events:auto;line-height:0}
+.lb figure img{max-width:86vw;max-height:86vh;width:auto;height:auto;-webkit-user-drag:none}
+.lb .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(28px,6vw,80px);font-family:"Segoe UI Light","Helvetica Neue",system-ui,sans-serif;font-weight:200;letter-spacing:.08em;line-height:1;color:rgba(255,255,255,.3);text-shadow:0 0 3px rgba(0,0,0,.3);transform:rotate(-24deg);pointer-events:none;user-select:none}
+.lb .car[hidden]{display:none}
+.lb .car{width:40px;height:40px;font-size:24px}
+.lb .cl{left:16px}.lb .cr{right:16px}
+.lx{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:#fffbf0;color:#4d4d4b;font-size:22px;line-height:1;cursor:pointer}
