@@ -361,3 +361,30 @@ body{padding-left:var(--side)}
 .lb .car{width:40px;height:40px;font-size:24px}
 .lb .cl{left:16px}.lb .cr{right:16px}
 .lx{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;border:0;background:#fffbf0;color:#4d4d4b;font-size:22px;line-height:1;cursor:pointer}
+
+/* telefon: dar sol sütun, tek sıra kartlar */
+@media (max-width:600px){
+  :root{--side:92px}
+  .me{padding:12px 8px;font-size:10px}
+  .me p{margin-bottom:10px}
+  .me .me-name{font-size:19px}
+  .me .me-pos{font-size:10.5px}
+  .me-links,.me .me-links a{font-size:9.5px}
+  .me-photo{padding:4px}
+  .me-photo figcaption{font-size:8.5px}
+  .me-star{width:48px}
+  .cards{grid-template-columns:minmax(0,1fr);gap:30px}
+  .card:nth-child(n){margin-top:0}
+  .work,.about,.cv,.badges,.exp{padding-left:14px!important;padding-right:14px!important}
+  .cols{grid-template-columns:1fr}
+  .services{background-size:30px 100%;padding-left:44px;padding-right:12px}
+  .xg{grid-template-columns:1fr;grid-auto-rows:auto;gap:18px}
+  .xg>i{display:none}
+  .xt,.steps li{grid-column:1!important;grid-row:auto!important}
+  .win{border-radius:16px}
+  .note{padding-left:18px;padding-right:18px}
+  .tabs{font-size:11px}
+  .foot{flex-direction:column}
+  .foot span:last-child{text-align:left}
+  .hare{width:64px;height:37px}
+}
