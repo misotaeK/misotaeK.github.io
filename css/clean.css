@@ -346,3 +346,5 @@ body{padding-left:var(--side)}
 .cn{position:absolute;right:6px;bottom:6px;font-size:10px;font-weight:700;background:rgba(255,251,240,.92);padding:1px 6px;border-radius:9px;color:#4d4d4b}
 
 .th img[hidden]{display:none!important}
+
+.disc{position:relative;z-index:1;max-width:560px;margin:14px auto 0;padding:0 16px;text-align:center;font-size:11px;line-height:1.5;opacity:.7}
